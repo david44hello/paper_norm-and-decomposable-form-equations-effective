@@ -1,0 +1,24 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "NormForms.terminal_etale_structure",
+    "NormForms.terminal_norm_form",
+    "NormForms.arithmetic_norm_families",
+    "NormForms.norm_fiber_infinite_iff",
+    "NormForms.terminal_multiplication_table",
+    "NormForms.vanishing_unit_ratios",
+    "NormForms.rank_defect_infinite",
+    "NormForms.integral_norm_families",
+    "NormForms.localization_residue_surjective",
+    "NormForms.localization_hasFiniteQuotients",
+    "NormForms.weighted_norm_families",
+    "NormForms.integral_norm_infinite_iff_signature"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

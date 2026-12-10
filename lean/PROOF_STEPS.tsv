@@ -1,0 +1,19 @@
+step_id	module	declaration	depends_on	role
+1	NormForms.Factorization	NormForms.linearPolynomial; NormForms.splitProduct	Mathlib	Defines linear polynomials and multiset split products over a field
+2	NormForms.Rows	NormForms.lineEquiv; NormForms.rowEmbedding_injective	NormForms.Factorization	Projective equivalence on linear-factor rows and embedding of row classes
+3	NormForms.Etale	NormForms.normalized_galois_invariance	NormForms.Rows	Galois stability of normalized terminal rows and product-of-intermediate-fields isomorphism
+4	NormForms.Descent	NormForms.decomposable_terminal_descent	NormForms.Etale	Univariate pencil descent recovering normalized rows, multiplicities, and Galois orbits
+5	NormForms.ProductTheorem	NormForms.terminal_etale_structure	NormForms.Descent	Comparator target 1: Lemma 5.1(1) algebraic etale-algebra product-of-norms theorem
+6	NormForms.Terminal	NormForms.terminal_norm_form	Mathlib	Comparator target 2: Lemma 6.1 full-module terminality characterization and tower norm identity
+7	NormForms.MultiplicationTest	NormForms.terminal_multiplication_table	NormForms.Terminal	Comparator target 5: basis pairwise-product closure test for terminality
+8	NormForms.Congruence	NormForms.congruenceKernel; NormForms.divides_norm	Mathlib	Norm-1 congruence-unit subgroup and Cayley-Hamilton norm divisibility
+9	NormForms.Residues	NormForms.arithmetic_norm_families; NormForms.norm_fiber_infinite_iff	NormForms.Congruence	Comparator targets 3 & 4: finite congruence-unit orbit decomposition and infinitude criterion
+10	NormForms.Families	NormForms.integral_norm_families	NormForms.Residues	Comparator target 8: explicit |b*d|^rank orbit representative bound over Z
+11	NormForms.Localization	NormForms.localization_residue_surjective; NormForms.localization_hasFiniteQuotients	Mathlib	Comparator targets 9 & 10: finite-quotient preservation under localization for S-integers
+12	NormForms.Weighted	NormForms.weightedNorm; NormForms.weighted_norm_families	NormForms.Congruence; NormForms.Residues	Comparator target 11: weighted product-of-algebras congruence-orbit theorem
+13	NormForms.Dirichlet	NormForms.integral_norm_infinite_iff_signature	NormForms.Families	Comparator target 12: Dirichlet unit theorem signature criterion 1 < |InfinitePlace K| over Z
+14	NormForms.Partition	NormForms.vanishing_partition	Mathlib	Disjoint partition of a vanishing sum into minimal vanishing blocks
+15	NormForms.UnitBlocks	NormForms.vanishing_unit_ratios	NormForms.Partition	Comparator target 6: Corollary 3.5 normalized nondegenerate unit equations on each block
+16	NormForms.Translations	NormForms.rank_defect_infinite	Mathlib	Comparator target 7: Lemma 7.2 integral kernel direction and infinite translation line
+17	RegistrySolution	(re-exports all 12 targets)	NormForms.*	Unified Palomar Comparator solution module (isolated from Companion)
+18	Companion.EffectiveInput	NormFormsCompanion.AnnouncedEffectiveSubspace; NormFormsCompanion.height_of_avoids_bounded_relations	Mathlib	Isolated UNREFEREED companion (explicit named Prop hypothesis, never imported by Comparator or NormForms)

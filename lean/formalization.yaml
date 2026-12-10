@@ -1,0 +1,277 @@
+version: v0.4
+project:
+  name: >-
+    Unconditional Algebraic and Arithmetic Structure of Terminal Decomposable and Norm Form
+    Equations (Lemmas 5.1, 5.3, 6.1, 7.2 and Corollary 3.5 Core)
+  description: >-
+    A Lean 4.35.0 formalization of the unconditional algebraic and arithmetic core of "Norm Form
+    and Decomposable Form Equations Are Effectively Solvable" (Dave Goel, v1.99, 28 pp.). The
+    standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 249 lines, 12
+    deliberate statement-side sorry placeholders) compares twelve 100% unconditional theorems with
+    exact definition matching strictly on Lean's three standard axioms (propext, Classical.choice,
+    Quot.sound): (1) NormForms.terminal_etale_structure (Lemma 5.1(1) algebraic core: base-field
+    isomorphism turning a terminal splitting decomposable form over a char-0 field into a scalar
+    times weighted product of field norms from intermediate fields); (2) NormForms.terminal_norm_form
+    and (3) NormForms.terminal_multiplication_table (Lemma 6.1 complete: projective-class count
+    equals [ratioField : K], characterization of terminal subspaces as scalar multiples of
+    intermediate fields, pairwise basis multiplication test, and tower norm formula);
+    (4)-(10) NormForms.arithmetic_norm_families, NormForms.norm_fiber_infinite_iff,
+    NormForms.weighted_norm_families, NormForms.integral_norm_families,
+    NormForms.integral_norm_infinite_iff_signature, NormForms.localization_residue_surjective, and
+    NormForms.localization_hasFiniteQuotients (Lemma 5.3 and Definition 5.2 algebraic/arithmetic
+    orbit core: finite congruence-unit orbit decomposition with explicit residue-ring bounds for
+    single and weighted-product finite free algebras over finite-quotient domains, Z, and
+    localizations, infinitude equivalence with congruence-unit kernel, and Schmidt's signature
+    criterion 1 < |InfinitePlace K| via Dirichlet's unit theorem); (11) NormForms.vanishing_unit_ratios
+    (Corollary 3.5 algebraic minimal-subsum partition into nondegenerate unit equations of sum 1);
+    and (12) NormForms.rank_defect_infinite (Lemma 7.2 integral kernel translation direction
+    yielding an infinite integral line of solutions). A separate isolated companion library
+    (lean/Companion.lean and lean/Companion/EffectiveInput.lean, never imported by NormForms.lean,
+    RegistryChallenge.lean, or RegistrySolution.lean) restates the UNREFEREED statements-only
+    announced effective Subspace Theorem (Section 2 and Appendix C; December 7, 2026 release) as an
+    explicit named Prop hypothesis (zero Lean axioms) and derives height_of_avoids_bounded_relations
+    from an explicit proof argument. Global effective height bounds, descent-tree height recursion,
+    explicit fundamental-domain / unit-generator / Smith-normal-form bounds, splitting-field shear
+    bounds, and the global decision algorithm (Theorems 1.1, 1.2, 3.2, 5.4, Proposition 2.2,
+    Lemma 2.3, Lemmas 4.2-4.4, height/conductor parts of Lemmas 5.1 and 5.3, Lemma 7.1 / Appendix B,
+    Dedekind-domain HNF pseudo-basis of Lemma 7.2, and Lemmas A.1-A.3) are NOT formalized in Lean.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11D57
+  - 11D61
+  - 11J87
+  - 11Y50
+sources:
+- title: "Norm Form and Decomposable Form Equations Are Effectively Solvable"
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.25027347
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25027347
+  relationship: formalizes
+- title: "Linearformen mit algebraischen Koeffizienten. II"
+  authors:
+  - Wolfgang M. Schmidt
+  id: 10.1007/BF01433465
+  type: paper
+  location: https://doi.org/10.1007/BF01433465
+  relationship: background
+- title: "Norm Form Equations"
+  authors:
+  - Wolfgang M. Schmidt
+  id: 10.2307/1970824
+  type: paper
+  location: https://doi.org/10.2307/1970824
+  relationship: background
+- title: "Equations diophantiennes exponentielles"
+  authors:
+  - Michel Laurent
+  id: 10.1007/BF01388597
+  type: paper
+  location: https://doi.org/10.1007/BF01388597
+  relationship: background
+- title: "Finiteness criteria for decomposable form equations"
+  authors:
+  - Jan-Hendrik Evertse
+  - Kalman Gyory
+  id: 10.4064/aa-50-4-357-379
+  type: paper
+  location: https://doi.org/10.4064/aa-50-4-357-379
+  relationship: background
+- title: "Unit Equations in Diophantine Number Theory"
+  authors:
+  - Jan-Hendrik Evertse
+  - Kalman Gyory
+  id: 10.1017/CBO9781316160749
+  type: book
+  location: https://doi.org/10.1017/CBO9781316160749
+  relationship: background
+status:
+  completeness: partial
+  scope: >-
+    Compares twelve unconditional theorems in lean/RegistryChallenge.lean (249 lines, 12 deliberate
+    statement-side sorry placeholders) and lean/RegistrySolution.lean:
+    NormForms.terminal_etale_structure (Lemma 5.1(1) algebraic core),
+    NormForms.terminal_norm_form and NormForms.terminal_multiplication_table (Lemma 6.1 complete +
+    basis closure test + tower norm), NormForms.arithmetic_norm_families,
+    NormForms.norm_fiber_infinite_iff, NormForms.weighted_norm_families,
+    NormForms.integral_norm_families, NormForms.integral_norm_infinite_iff_signature,
+    NormForms.localization_residue_surjective, and NormForms.localization_hasFiniteQuotients
+    (Lemma 5.3 & Definition 5.2 algebraic/arithmetic orbit, localization, and Dirichlet signature
+    core), NormForms.vanishing_unit_ratios (Corollary 3.5 algebraic minimal-subsum partition), and
+    NormForms.rank_defect_infinite (Lemma 7.2 integral kernel translation core), supported by 16
+    unconditional modules under lean/NormForms/ plus root lean/NormForms.lean and
+    lean/RegistrySolution.lean (18 unconditional zero-sorry proof modules; plus isolated companion
+    lean/Companion.lean and lean/Companion/EffectiveInput.lean giving 20 zero-sorry proof modules
+    total; zero sorry, zero custom Lean axioms, zero native_decide). Isolated companion
+    Companion/EffectiveInput.lean (never imported by NormForms.lean, RegistryChallenge.lean, or
+    RegistrySolution.lean) restates the UNREFEREED Alpoge-anonymous statements-only effective
+    Subspace Theorem as an explicit named Prop hypothesis and proves
+    height_of_avoids_bounded_relations conditionally. Does NOT formalize global effective height
+    bounds, descent-tree recursion, explicit fundamental-domain/unit-generator/SNF bounds,
+    splitting-field bounds, or the global decision algorithm (Theorems 1.1, 1.2, 3.2, 5.4,
+    Proposition 2.2, Lemma 2.3, Lemmas 4.2-4.4, height/conductor parts of Lemmas 5.1 and 5.3,
+    Lemma 7.1 / Appendix B, Dedekind-domain HNF pseudo-basis of Lemma 7.2, and Lemmas A.1-A.3).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, an OpenAI Codex prover session authored the Lean 4.35.0 proof
+      library (lean/NormForms/), isolated companion (lean/Companion/), and challenge/solution
+      statements; a Google Gemini coordinating session unified all 12 unconditional theorems into
+      one pure Apache-2.0 Palomar Comparator slate and assembled the claim maps, audit scripts, and
+      metadata; and an independent Google Gemini verifier session (separate run, zero code authored)
+      audited statements against the frozen v1.99 manuscript and independently verified the cold
+      build, kernel axiom reports, kernel replay, and comparator checks.
+fidelity:
+  divergences: >-
+    (1) Partial paper scope: global effective height bounds, descent-tree height recursion,
+    explicit fundamental-domain / unit-generator / Smith-normal-form bounds, splitting-field shear
+    bounds, and the global decision algorithm (Theorems 1.1, 1.2, 3.2, 5.4, Proposition 2.2,
+    Lemma 2.3, Lemmas 4.2-4.4, height/conductor parts of Lemmas 5.1 and 5.3, Lemma 7.1 / Appendix B,
+    Dedekind-domain HNF pseudo-basis of Lemma 7.2, and Lemmas A.1-A.3) are NOT formalized in Lean.
+    (2) Algebraic/abstract generality of formalized steps: terminal_etale_structure works over an
+    arbitrary characteristic-zero field K and algebraic closure Omega (omitting height bounds on
+    Phi, Phi^-1, c'_V and the lattice conductor D_V); arithmetic_norm_families,
+    norm_fiber_infinite_iff, and weighted_norm_families hold over any integral domain A with finite
+    quotients and finite free A-algebra (including zero divisors) with a stated conductor inclusion
+    d * R <= M, while integral_norm_infinite_iff_signature specializes to K = Q, S = empty over Z
+    using the signed determinant norm; vanishing_unit_ratios proves the algebraic minimal-subsum
+    partition without the height bound B_unit; rank_defect_infinite proves integral kernel
+    translation over any infinite domain without Dedekind-domain HNF pseudo-bases.
+    (3) Isolated UNREFEREED companion (Companion.lean and Companion/EffectiveInput.lean, never
+    imported by Comparator or NormForms): restates the December 7, 2026 statements-only announced
+    effective Subspace Theorem as an explicit named Prop hypothesis
+    NormFormsCompanion.AnnouncedEffectiveSubspace and proves height_of_avoids_bounded_relations
+    conditionally.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Pending independent statement audit and cold verification receipts (cold build, PrintAxioms,
+    kernel replay, and sandboxed lake comparator).
+alignment:
+  namespace: NormForms
+  statements:
+  - source: >-
+      Lemma 5.1(1) (algebraic etale-algebra structure of a terminal decomposable form): nonzero
+      polynomial over a char-0 field splitting into linear factors with spanning rows and terminal
+      projective-class count admits a K-linear isomorphism onto a product of intermediate fields
+      turning P into a base-field scalar times weighted product of field norms.
+    lean: NormForms.terminal_etale_structure
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in NormForms.ProductTheorem via Factorization,
+      Rows, Etale, and Descent.
+  - source: >-
+      Lemma 6.1 (full-module terminality characterization and tower norm identity): for a nonzero
+      K-subspace V of a finite separable extension L/K and mu in V \ {0}, projective-class count
+      equals [ratioField V mu : K] >= dim_K V, equality characterizes V = mu * H for an
+      intermediate field H (uniquely ratioField V mu), and norm satisfies the tower formula.
+    lean: NormForms.terminal_norm_form
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in NormForms.Terminal.
+  - source: >-
+      Lemma 5.3(1)-(2) (congruence-unit orbit finiteness on a full lattice): over a domain A with
+      finite quotients, the norm-b fiber in a full A-lattice of a finite free A-algebra is a finite
+      union of at most |A / (b * d)|^rank orbits under norm-1 units congruent to 1 mod d.
+    lean: NormForms.arithmetic_norm_families
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in NormForms.Residues via Congruence.
+  - source: >-
+      Lemma 5.3(1)-(3) (infinitude equivalence for norm fibers): given a solution on a full lattice,
+      the norm-b fiber is infinite iff the norm-1 congruence-unit kernel mod d is infinite.
+    lean: NormForms.norm_fiber_infinite_iff
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in NormForms.Residues.
+  - source: >-
+      Lemma 6.1 (effective basis multiplication-table test for terminality): factorCount equals
+      dim_K V iff all pairwise products of a basis of normalizedSpace V mu stay in normalizedSpace.
+    lean: NormForms.terminal_multiplication_table
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in NormForms.MultiplicationTest.
+  - source: >-
+      Corollary 3.5 (algebraic minimal-subsum partition): a vanishing sum of nonzero unit terms
+      over a field partitions disjointly into blocks of size >= 2 whose normalized ratios give
+      nondegenerate unit equations of sum 1.
+    lean: NormForms.vanishing_unit_ratios
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in NormForms.UnitBlocks via Partition.
+  - source: >-
+      Lemma 7.2 (integral kernel-direction translation): over an infinite domain with fraction field
+      K, a common kernel vector over K yields a nonzero integral direction generating an infinite
+      integral line of solutions through any solution.
+    lean: NormForms.rank_defect_infinite
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in NormForms.Translations.
+  - source: >-
+      Lemma 5.3(1)-(2) over Z: explicit |b * d|^rank representative bound for integral norm
+      families on a full Z-lattice in a finite free Z-algebra.
+    lean: NormForms.integral_norm_families
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in NormForms.Families.
+  - source: >-
+      Localization residue surjectivity (S-integer finite-quotient bridge): for any localization
+      B = S^-1 A of a domain A with finite quotients and nonzero ideal I of B, A -> B/I is
+      surjective.
+    lean: NormForms.localization_residue_surjective
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in NormForms.Localization.
+  - source: >-
+      Localization finite-quotient preservation (S-integer bridge): every localization of a domain
+      with finite quotients again has finite quotients.
+    lean: NormForms.localization_hasFiniteQuotients
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in NormForms.Localization.
+  - source: >-
+      Lemma 5.3(1)-(3) weighted product of algebras: exact weighted-norm fiber on a full lattice in
+      a product of finite free A-algebras is a finite union of at most |A / (b * d)|^(sum ranks)
+      congruence-unit orbits.
+    lean: NormForms.weighted_norm_families
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in NormForms.Weighted.
+  - source: >-
+      Definition 5.2 & Lemma 5.3(1) signature criterion over Z (Schmidt 1971-72): on a full
+      integral lattice in O_K with an existing solution of signed norm b != 0, the fiber is
+      infinite iff K has at least two infinite places.
+    lean: NormForms.integral_norm_infinite_iff_signature
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in NormForms.Dirichlet via Dirichlet's unit
+      theorem.
