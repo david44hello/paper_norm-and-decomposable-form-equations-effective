@@ -89,6 +89,27 @@ Recorded honestly in `CLAIM_MAP.tsv`:
 
 ## 4. Verification
 
-Pending independent statement audit and cold verification receipts (`scripts/check.sh`,
-`PrintAxioms.lean`, `scripts/kernel_replay.sh` + standalone `nanoda 0.4.32`, and sandboxed
-`bwrap` `lake comparator`).
+Independently audited against the frozen `v1.99` manuscript and cold-verified on Lean `v4.35.0`
+(`Mathlib v4.35.0`):
+
+- **Cold build & axiom audit (`bash scripts/check.sh`):** PASS (`3,821` jobs, `0` errors across all
+  `20` zero-sorry proof modules / `22` `.lean` files total; `Audited 13 distinct declarations across
+  6 mapped rows (8 unmapped)`; `AUDIT.md` exact match).
+- **Axiom reports (`PrintAxioms.lean` `12/12` + full public-theorem probe `30/30`):** Every
+  compared target and public theorem across `NormForms`, `RegistrySolution`, and isolated
+  `Companion` depends strictly on `[propext, Classical.choice, Quot.sound]`, with `0` custom
+  axioms.
+- **Whole-library kernel replay (`7/7` independent kernels):** `leanchecker` olean replay PASS (`17`
+  modules + `2` declaration-free parents = `19` inventoried, `256 s`); `leanexport` PASS (`121/121`
+  safe names, `missing=0`, `63,801` records, `476,474,181` bytes, SHA-256
+  `c9037a6170f1c755234dc11952e54dcc6df9288c094355f784cb8027070d134b`, `0` skipped unsafe/partial,
+  axioms strictly `propext, Quot.sound, Classical.choice`), accepted by all `6/6` export checkers
+  (`leanchecker --from-export`, `leanchecker-paranoid --from-export`, `lean4lean --import` `63,798`
+  decls, bundled `nanoda` `66,026` decls, `con-leche --verified` `63,801` decls, `con-ron
+  --verified` `63,801` decls) plus 7th kernel standalone `nanoda 0.4.32` (`66,026` decls, `0`
+  errors).
+- **Sandboxed `bwrap` `lake comparator` (`4/4` PASS across all `12` targets, `"definition_names": []`):**
+  standard (`Your solution is okay!`), external `nanoda 0.4.32` (`Your solution is okay!`),
+  `--paranoid` (all `6/6` kernels accepted on `61,846`/`61,843` decls -> `Your solution is okay!`),
+  and negative control (mutated `1 < Fintype.card (InfinitePlace K)` to `2 < ...` in
+  `RegistryChallenge.lean`) rejected (`exit 1`).

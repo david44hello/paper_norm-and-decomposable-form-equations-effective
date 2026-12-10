@@ -12,7 +12,7 @@ step_id	module	declaration	depends_on	role
 11	NormForms.Localization	NormForms.localization_residue_surjective; NormForms.localization_hasFiniteQuotients	Mathlib	Comparator targets 9 & 10: finite-quotient preservation under localization for S-integers
 12	NormForms.Weighted	NormForms.weightedNorm; NormForms.weighted_norm_families	NormForms.Congruence; NormForms.Residues	Comparator target 11: weighted product-of-algebras congruence-orbit theorem
 13	NormForms.Dirichlet	NormForms.integral_norm_infinite_iff_signature	NormForms.Families	Comparator target 12: Dirichlet unit theorem signature criterion 1 < |InfinitePlace K| over Z
-14	NormForms.Partition	NormForms.vanishing_partition	Mathlib	Disjoint partition of a vanishing sum into minimal vanishing blocks
+14	NormForms.Partition	NormForms.minimal_zero_partition	Mathlib	Disjoint partition of a vanishing sum into minimal vanishing blocks
 15	NormForms.UnitBlocks	NormForms.vanishing_unit_ratios	NormForms.Partition	Comparator target 6: Corollary 3.5 normalized nondegenerate unit equations on each block
 16	NormForms.Translations	NormForms.rank_defect_infinite	Mathlib	Comparator target 7: Lemma 7.2 integral kernel direction and infinite translation line
 17	RegistrySolution	(re-exports all 12 targets)	NormForms.*	Unified Palomar Comparator solution module (isolated from Companion)

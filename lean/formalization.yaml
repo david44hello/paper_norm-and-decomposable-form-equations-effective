@@ -162,8 +162,18 @@ review:
   reviewers:
   - Google Gemini
   notes: >-
-    Pending independent statement audit and cold verification receipts (cold build, PrintAxioms,
-    kernel replay, and sandboxed lake comparator).
+    Independent statement audit against frozen v1.99 manuscript and cold verification passed on
+    Lean 4.35.0 (Mathlib v4.35.0): scripts/check.sh (3,821 jobs, 0 errors across all 20 zero-sorry
+    proof modules, 13 audited mapped declarations across 6 mapped / 8 unmapped rows, AUDIT.md exact
+    match), PrintAxioms.lean (12/12) and full public-theorem probe (30/30) strictly [propext,
+    Classical.choice, Quot.sound], whole-library kernel_replay.sh (17 leaf modules + 2
+    declaration-free parents = 19 inventoried, 121/121 safe names, 63,801 records, 476,474,181
+    bytes, SHA-256 c9037a6170f1c755234dc11952e54dcc6df9288c094355f784cb8027070d134b) accepted by all
+    7/7 independent kernels (leanchecker, leanchecker-paranoid, lean4lean 63,798 decls, bundled
+    nanoda 66,026 decls, con-leche --verified 63,801 decls, con-ron --verified 63,801 decls, and
+    standalone nanoda 0.4.32 66,026 decls), and sandboxed bwrap lake comparator (4/4 PASS across
+    all 12 targets: standard, external nanoda 0.4.32, --paranoid 6/6 kernels on 61,846/61,843
+    decls, and negative-control mutation rejected with exit 1).
 alignment:
   namespace: NormForms
   statements:
